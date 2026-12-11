@@ -5,6 +5,57 @@ Está pensado para Windows. Tiempo aproximado: 20–30 minutos la primera vez.
 
 ---
 
+## ⚡ Opción rápida: que Claude lo instale por ti
+
+Si prefieres no hacer los pasos a mano:
+
+1. Acepta la invitación al repositorio (Paso 0).
+2. Instala **Visual Studio Code** (https://code.visualstudio.com).
+3. En VS Code, ve a **Extensions** (`Ctrl+Shift+X`), instala **Claude Code** e inicia sesión con tu cuenta de Claude.
+4. Abre VS Code en tu carpeta **Documentos** (**File → Open Folder…**), abre el panel de Claude y pega este mensaje:
+
+```text
+Quiero instalar y estudiar el proyecto MarketApp de mi compañero Pablo. Estoy en Windows.
+Hazlo paso a paso, explicándome en español y en lenguaje simple qué haces en cada paso.
+
+1. REVISAR PROGRAMAS: comprueba si tengo instalados Git y Node.js (versión LTS).
+   Si falta alguno, dime cuál y pídeme permiso antes de instalarlo (por ejemplo con winget:
+   Git.Git y OpenJS.NodeJS.LTS). Si después de instalarlos no se reconocen, dime que
+   reinicie VS Code y que te escriba "sigue".
+
+2. DESCARGAR: clona https://github.com/ppillado/MarketAppV3.git dentro de la carpeta
+   en la que estoy. Si me pide iniciar sesión en GitHub, avísame. Luego abre la carpeta
+   MarketAppV3 en VS Code (o dime cómo hacerlo) y continúa trabajando dentro de ella.
+
+3. DEPENDENCIAS: el proyecto usa npm (tiene package-lock.json). Ejecuta "npm install".
+   No uses "npm add" ni cambies versiones de paquetes. Si hay errores, explícamelos y
+   corrígelos sin modificar el código de la app.
+
+4. VERIFICAR: ejecuta "npx tsc --noEmit" y "npx expo lint" y dime el resultado.
+   (Es normal 1 error de lint en src/hooks/use-color-scheme.web.ts; ya existía.)
+
+5. CLAVES (al final): pregúntame por las 2 claves de Supabase que me pasó Pablo:
+   EXPO_PUBLIC_SUPABASE_URL y EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY.
+   Crea el archivo .env.local copiando .env.example y completando esos 2 valores.
+   Comprueba con "git check-ignore .env.local" que Git lo ignora.
+   Nunca lo subas a GitHub, nunca muestres su contenido completo, y si te paso una
+   clave "service_role" o "secret", recházala y avísame.
+   Si te digo que todavía no las tengo, sáltate este paso: la app funciona con datos de prueba.
+
+6. RAMA DE TRABAJO: crea una rama para mí con "git switch -c estudio".
+   No hagas commits ni push a la rama main.
+
+7. RESUMEN: cuando todo esté listo, lee AGENTS.md, docs/guia-presentacion.md y
+   docs/rutas-proyecto.md, y dame un resumen corto de cómo está organizado el proyecto
+   (frontend, backend en Supabase y cómo se conectan). Termina diciéndome cómo
+   ejecutar la app en mi celular según docs/INSTALACION.md (Paso 6).
+```
+
+Claude te irá pidiendo permiso para ejecutar comandos: revisa lo que propone y acepta.
+Si prefieres hacerlo a mano, sigue los pasos de abajo.
+
+---
+
 ## Paso 0 — Aceptar la invitación
 
 Si todavía no lo hiciste, acepta la invitación al repositorio desde tu correo o en **https://github.com/notifications**.
