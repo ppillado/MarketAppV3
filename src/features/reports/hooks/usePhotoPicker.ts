@@ -20,7 +20,7 @@ export function usePhotoPicker() {
     if (!permission.granted) {
       Alert.alert(
         'Permiso de cámara',
-        'Activa la cámara para MarketApp en Ajustes para fotografiar la etiqueta.',
+        'Activa la cámara para MarketMaps en Ajustes para fotografiar la etiqueta.',
         permission.canAskAgain
           ? [{ text: 'OK' }]
           : [

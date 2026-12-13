@@ -12,7 +12,7 @@ export function PriceMap(_props: PriceMapProps) {
     <ThemedView type="backgroundElement" style={styles.container}>
       <ThemedText type="smallBold">Mapa disponible en la app móvil</ThemedText>
       <ThemedText type="small" themeColor="textSecondary">
-        Abre MarketApp en Android o iOS para ver los almacenes cercanos.
+        Abre MarketMaps en Android o iOS para ver los almacenes cercanos.
       </ThemedText>
     </ThemedView>
   );

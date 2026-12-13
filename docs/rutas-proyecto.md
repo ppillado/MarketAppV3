@@ -1,4 +1,4 @@
-# MarketApp — Mapa de archivos del proyecto
+# MarketMaps — Mapa de archivos del proyecto
 
 Todos los archivos de código propio, agrupados en **Frontend**, **Backend** y **Conexión y configuración**.
 No incluye `node_modules/`, imágenes (`assets/`) ni archivos generados.

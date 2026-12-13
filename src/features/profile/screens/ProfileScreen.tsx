@@ -138,7 +138,7 @@ export default function ProfileScreen() {
           )}
 
           <ThemedText type="small" themeColor="textSecondary" style={styles.footer}>
-            MarketApp {Constants.expoConfig?.version ?? ''} · Gran Concepción
+            MarketMaps {Constants.expoConfig?.version ?? ''} · Gran Concepción
           </ThemedText>
         </ScrollView>
       </SafeAreaView>

@@ -27,7 +27,7 @@ export function useCurrentLocation() {
         status: 'error',
         message: permission.canAskAgain
           ? 'Necesitamos tu permiso de ubicación para ubicar el local.'
-          : 'Activa la ubicación para MarketApp en Ajustes.',
+          : 'Activa la ubicación para MarketMaps en Ajustes.',
       });
     }
 

@@ -57,7 +57,7 @@ export async function linkGoogleAccount(): Promise<'linked' | 'cancelled'> {
 function linkErrorMessage(code?: string) {
   switch (code) {
     case 'identity_already_exists':
-      return 'Esa cuenta de Google ya está vinculada a otro usuario de MarketApp.';
+      return 'Esa cuenta de Google ya está vinculada a otro usuario de MarketMaps.';
     case 'manual_linking_disabled':
     case 'provider_disabled':
     case 'validation_failed':

@@ -1,4 +1,4 @@
-# Especificación de Requerimientos Funcionales — MarketApp
+# Especificación de Requerimientos Funcionales — MarketMaps
 
 **Versión del documento:** 1.0
 **Versión del prototipo:** 1.0.0 (Android, Expo SDK 57 + Supabase)
@@ -21,7 +21,7 @@
 
 ### 1.1 Propósito
 
-Este documento especifica los requerimientos funcionales (RF) de MarketApp, una aplicación móvil colaborativa de reporte y consulta de precios para el Gran Concepción. Cada requerimiento indica su descripción, actor, entradas y salidas, reglas de negocio y un **alcance** explícito, que distingue lo que el prototipo incluye de lo que no incluye.
+Este documento especifica los requerimientos funcionales (RF) de MarketMaps, una aplicación móvil colaborativa de reporte y consulta de precios para el Gran Concepción. Cada requerimiento indica su descripción, actor, entradas y salidas, reglas de negocio y un **alcance** explícito, que distingue lo que el prototipo incluye de lo que no incluye.
 
 ### 1.2 Convenciones
 
@@ -143,7 +143,7 @@ Este documento especifica los requerimientos funcionales (RF) de MarketApp, una 
 
 - **RN-02.1** Se usa `linkIdentity` con flujo **OAuth PKCE** y retorno a `marketappv3://auth-callback`.
 - **RN-02.2** El `user.id` no cambia; todos los datos previos se conservan.
-- **RN-02.3** Si la cuenta de Google ya pertenece a otro usuario: *«Esa cuenta de Google ya está vinculada a otro usuario de MarketApp.»*
+- **RN-02.3** Si la cuenta de Google ya pertenece a otro usuario: *«Esa cuenta de Google ya está vinculada a otro usuario de MarketMaps.»*
 - **RN-02.4** Si el proveedor no está habilitado: *«El inicio con Google todavía no está habilitado en el servidor.»*
 - **RN-02.5** La cancelación por parte del usuario no muestra error ni modifica la cuenta.
 - **RN-02.6** Solo se usan el nombre y el correo de la cuenta de Google.
@@ -548,7 +548,7 @@ Este documento especifica los requerimientos funcionales (RF) de MarketApp, una 
 |---|---|---|---|---|
 | RN-13.1 | Spam de caracteres | Menos de 2 letras o una letra repetida 4 o más veces seguidas | `invalid_product_name` | *«Escribe un nombre de producto real…»* |
 | RN-13.2 | Rango de precio | < 50 o > 500.000 | `invalid_price` | *«El precio debe estar entre $50 y $500.000.»* |
-| RN-13.3 | Área de cobertura | > 40 km del centro de Concepción | `out_of_area` | *«Por ahora MarketApp solo funciona en el Gran Concepción.»* |
+| RN-13.3 | Área de cobertura | > 40 km del centro de Concepción | `out_of_area` | *«Por ahora MarketMaps solo funciona en el Gran Concepción.»* |
 | RN-13.4 | Ráfaga | ≥ 5 ofertas propias en 10 minutos | `rate_limited` | *«Estás publicando muy rápido…»* |
 | RN-13.5 | Límite horario | ≥ 10 ofertas propias en 1 hora | `rate_limited` | *«Llegaste al límite de 10 ofertas por hora…»* |
 | RN-13.6 | Duplicado | Mismo producto (sin distinguir mayúsculas) y mismo precio en el mismo local, visible, en los últimos 15 minutos, publicado por **cualquier** usuario | `duplicate_offer` | *«…Confírmala en vez de repetirla.»* |
@@ -796,7 +796,7 @@ Este documento especifica los requerimientos funcionales (RF) de MarketApp, una 
 
 | Entradas | Salidas |
 |---|---|
-| Usuario actual; conteo de `offers` con `created_by = uid`; votos propios | Tarjeta «Invitado / Cuenta anónima» o «[nombre] / Cuenta Google»; indicadores **Ofertas publicadas** y **Votos**; pie «MarketApp [versión] · Gran Concepción» |
+| Usuario actual; conteo de `offers` con `created_by = uid`; votos propios | Tarjeta «Invitado / Cuenta anónima» o «[nombre] / Cuenta Google»; indicadores **Ofertas publicadas** y **Votos**; pie «MarketMaps [versión] · Gran Concepción» |
 
 **Reglas de negocio**
 

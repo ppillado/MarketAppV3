@@ -92,6 +92,10 @@ export async function publishOffer(offer: NewOffer): Promise<string> {
     if (error.hint === 'invalid_category') {
       throw new PublishError('Elige una categoría válida para el producto.', error.hint);
     }
+    if (error.hint === 'out_of_area') {
+      // El texto del servidor aún dice "MarketApp" (nombre anterior); se muestra con el nombre actual.
+      throw new PublishError('Por ahora MarketMaps solo funciona en el Gran Concepción.', error.hint);
+    }
     // Los errores de validación de submit_offer traen un código `hint` y un mensaje en español.
     // Si no hay `hint`, el problema fue de conexión y se muestra un mensaje genérico.
     throw error.hint

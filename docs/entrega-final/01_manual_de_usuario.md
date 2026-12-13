@@ -1,4 +1,4 @@
-# Manual de Usuario — MarketApp
+# Manual de Usuario — MarketMaps
 
 **Versión de la aplicación:** 1.0.0
 **Plataforma:** Android (APK)
@@ -9,7 +9,7 @@
 ## Índice
 
 1. [Introducción](#1-introducción)
-2. [Objetivo de MarketApp](#2-objetivo-de-marketapp)
+2. [Objetivo de MarketMaps](#2-objetivo-de-marketmaps)
 3. [Requisitos de instalación](#3-requisitos-de-instalación)
 4. [Permisos requeridos](#4-permisos-requeridos)
 5. [Estructura general de la aplicación](#5-estructura-general-de-la-aplicación)
@@ -29,13 +29,13 @@
 
 ## 1. Introducción
 
-MarketApp es una aplicación móvil colaborativa en la que los habitantes del Gran Concepción reportan y consultan precios de productos en supermercados, almacenes y locales de barrio. La información la genera la propia comunidad. Cada oferta publicada se sitúa en un mapa y puede ser confirmada o reportada por otros usuarios, lo que permite estimar su vigencia y confiabilidad.
+MarketMaps es una aplicación móvil colaborativa en la que los habitantes del Gran Concepción reportan y consultan precios de productos en supermercados, almacenes y locales de barrio. La información la genera la propia comunidad. Cada oferta publicada se sitúa en un mapa y puede ser confirmada o reportada por otros usuarios, lo que permite estimar su vigencia y confiabilidad.
 
 Este manual describe el uso de la aplicación desde la perspectiva del usuario final. Abarca la instalación, los permisos necesarios, el funcionamiento de cada pantalla y la resolución de los problemas más habituales.
 
-## 2. Objetivo de MarketApp
+## 2. Objetivo de MarketMaps
 
-El objetivo de MarketApp es **ayudar a los vecinos a comprar más barato** mediante el intercambio comunitario de precios. Para ello, la aplicación permite:
+El objetivo de MarketMaps es **ayudar a los vecinos a comprar más barato** mediante el intercambio comunitario de precios. Para ello, la aplicación permite:
 
 - Visualizar en un mapa los locales cercanos con ofertas vigentes.
 - Buscar productos, filtrarlos por categoría y ordenarlos por recencia, precio o distancia.
@@ -60,22 +60,22 @@ El objetivo de MarketApp es **ayudar a los vecinos a comprar más barato** media
 
 ### 3.2 Instalación del APK
 
-1. Descargue en el teléfono el archivo `.apk` de MarketApp desde el enlace de distribución que entregó el equipo de desarrollo (compilación generada con EAS Build, perfil *preview*).
+1. Descargue en el teléfono el archivo `.apk` de MarketMaps desde el enlace de distribución que entregó el equipo de desarrollo (compilación generada con EAS Build, perfil *preview*).
 2. Abra el archivo descargado desde la notificación de descarga o desde la aplicación **Archivos**.
 3. Si Android muestra el aviso *«Por tu seguridad, el teléfono no puede instalar apps desconocidas de esta fuente»*, presione **Configuración** y active **Permitir de esta fuente** para la aplicación con la que abrió el archivo (por ejemplo, el navegador o el gestor de archivos).
 4. Vuelva atrás y presione **Instalar**.
-5. Al terminar, presione **Abrir** o busque el ícono **MarketAppV3** en el cajón de aplicaciones.
+5. Al terminar, presione **Abrir** o busque el ícono **MarketMaps** en el cajón de aplicaciones.
 
 > Si ya tenía una versión anterior instalada, el nuevo APK la reemplaza. Mientras no desinstale la aplicación, se conservan su sesión, sus ofertas y sus votos.
 
 ## 4. Permisos requeridos
 
-MarketApp solicita los permisos en el momento en que los necesita, no todos al iniciar.
+MarketMaps solicita los permisos en el momento en que los necesita, no todos al iniciar.
 
 | Permiso | Cuándo se solicita | Finalidad | ¿Es obligatorio? |
 |---|---|---|---|
-| **Ubicación** (aproximada y precisa) | Al abrir la aplicación (mapa) y al adjuntar la ubicación de un local nuevo | Centrar el mapa en el usuario, calcular distancias, buscar locales cercanos y situar los locales nuevos. Texto mostrado por el sistema: *«MarketApp usa tu ubicación para mostrarte precios en almacenes cercanos.»* | No, pero sin él no se muestran distancias, no se puede ordenar por cercanía y no se pueden crear locales nuevos |
-| **Cámara** | Al elegir **Tomar foto** en el formulario de reporte | Fotografiar la etiqueta de precio. Texto del sistema: *«MarketApp usa la cámara para fotografiar la etiqueta de precio de tu reporte.»* | No; la foto es opcional |
+| **Ubicación** (aproximada y precisa) | Al abrir la aplicación (mapa) y al adjuntar la ubicación de un local nuevo | Centrar el mapa en el usuario, calcular distancias, buscar locales cercanos y situar los locales nuevos. Texto mostrado por el sistema: *«MarketMaps usa tu ubicación para mostrarte precios en almacenes cercanos.»* | No, pero sin él no se muestran distancias, no se puede ordenar por cercanía y no se pueden crear locales nuevos |
+| **Cámara** | Al elegir **Tomar foto** en el formulario de reporte | Fotografiar la etiqueta de precio. Texto del sistema: *«MarketMaps usa la cámara para fotografiar la etiqueta de precio de tu reporte.»* | No; la foto es opcional |
 | **Fotos / Galería** | Al elegir **Elegir de la galería** | Adjuntar una foto existente de la etiqueta de precio | No; la foto es opcional |
 
 La aplicación **no** solicita acceso al micrófono.
@@ -84,7 +84,7 @@ La aplicación **no** solicita acceso al micrófono.
 
 Si rechazó un permiso y Android ya no vuelve a preguntar, la aplicación muestra un botón **Abrir Ajustes**. También puede hacerlo manualmente:
 
-1. Abra **Ajustes** del teléfono → **Aplicaciones** → **MarketAppV3** → **Permisos**.
+1. Abra **Ajustes** del teléfono → **Aplicaciones** → **MarketMaps** → **Permisos**.
 2. Seleccione **Ubicación** y elija **Permitir solo mientras se usa la app**.
 3. Si corresponde, seleccione **Cámara** y elija **Permitir solo mientras se usa la app**.
 
@@ -122,12 +122,12 @@ Todas las ofertas pertenecen a una de las siguientes ocho categorías, que se us
 
 ### 6.1 Ingreso a la aplicación (sesión de invitado y vinculación con Google)
 
-MarketApp **no requiere un formulario de registro con correo y contraseña**. El acceso funciona así:
+MarketMaps **no requiere un formulario de registro con correo y contraseña**. El acceso funciona así:
 
 #### a) Ingreso automático como invitado
 
 1. Abra la aplicación por primera vez.
-2. La primera vez que realice una acción que lo requiera (por ejemplo, publicar o votar), MarketApp crea automáticamente una **cuenta anónima** asociada a ese teléfono.
+2. La primera vez que realice una acción que lo requiera (por ejemplo, publicar o votar), MarketMaps crea automáticamente una **cuenta anónima** asociada a ese teléfono.
 3. La sesión queda guardada en el dispositivo, de modo que cada vez que abra la aplicación seguirá siendo el mismo usuario.
 
 En la pantalla **Perfil**, esta cuenta aparece como **«Invitado»**, con la etiqueta **«Cuenta anónima»**.
@@ -414,8 +414,8 @@ El ocultamiento es reversible. Si los votos cambian (por ejemplo, se retiran rep
 | No aparecen distancias y «Más cercano» está deshabilitado | No hay posición disponible | Conceda el permiso y active el GPS |
 | En Reportar aparece *«Activa tu ubicación para ver los locales que ya existen cerca de ti.»* | Sin ubicación no se pueden buscar locales cercanos | Active la ubicación; mientras tanto solo podrá crear un local nuevo |
 | Al publicar aparece **«Falta la ubicación — Toca el ícono de ubicación junto al local para indicar dónde está la oferta.»** | Intenta crear un local nuevo sin coordenadas | Toque el ícono de ubicación junto al campo «Nombre del nuevo local» |
-| Bajo el campo del local aparece *«Necesitamos tu permiso de ubicación para ubicar el local.»* o *«Activa la ubicación para MarketApp en Ajustes.»* | Permiso denegado al adjuntar la ubicación | Conceda el permiso (sección 4.1) y vuelva a tocar el ícono |
-| *«Por ahora MarketApp solo funciona en el Gran Concepción.»* | La ubicación está fuera del área de cobertura (≈40 km del centro de Concepción) | Publique solo ofertas de locales ubicados dentro del Gran Concepción |
+| Bajo el campo del local aparece *«Necesitamos tu permiso de ubicación para ubicar el local.»* o *«Activa la ubicación para MarketMaps en Ajustes.»* | Permiso denegado al adjuntar la ubicación | Conceda el permiso (sección 4.1) y vuelva a tocar el ícono |
+| *«Por ahora MarketMaps solo funciona en el Gran Concepción.»* | La ubicación está fuera del área de cobertura (≈40 km del centro de Concepción) | Publique solo ofertas de locales ubicados dentro del Gran Concepción |
 
 ### 7.2 Oferta duplicada
 
@@ -461,9 +461,9 @@ El ocultamiento es reversible. Si los votos cambian (por ejemplo, se retiran rep
 | *«No pudimos subir la foto. Inténtalo de nuevo o publícala sin foto.»* | Fallo al subir la imagen | Reintente, o presione **Quitar** en la foto y publique sin ella |
 | *«Ese local ya no existe. Elige otro o créalo de nuevo.»* | El local seleccionado fue eliminado | La selección se borra automáticamente; elija otro local o cree uno nuevo |
 | *«No pudimos identificar tu dispositivo. Revisa tu conexión e inténtalo de nuevo.»* | No se pudo crear la sesión de invitado | Verifique la conexión a Internet y reintente |
-| **Permiso de cámara:** *«Activa la cámara para MarketApp en Ajustes para fotografiar la etiqueta.»* | Se denegó el permiso de cámara | Presione **Abrir Ajustes** y conceda el permiso, o adjunte la foto desde la galería |
+| **Permiso de cámara:** *«Activa la cámara para MarketMaps en Ajustes para fotografiar la etiqueta.»* | Se denegó el permiso de cámara | Presione **Abrir Ajustes** y conceda el permiso, o adjunte la foto desde la galería |
 | *«No se pudo abrir la navegación. Inténtalo de nuevo en unos segundos.»* | No fue posible abrir Google Maps o Waze | Reintente; si la aplicación de navegación no está instalada, el enlace se abre en el navegador |
-| **«No se pudo vincular»** — *«Esa cuenta de Google ya está vinculada a otro usuario de MarketApp.»* | La cuenta de Google ya está asociada a otro usuario | Use otra cuenta de Google |
+| **«No se pudo vincular»** — *«Esa cuenta de Google ya está vinculada a otro usuario de MarketMaps.»* | La cuenta de Google ya está asociada a otro usuario | Use otra cuenta de Google |
 | **«No se pudo vincular»** — *«No pudimos vincular tu cuenta de Google. Inténtalo de nuevo.»* | Error temporal o proceso cancelado | Vuelva a intentarlo desde **Perfil** |
 | Una oferta desapareció de la lista | Fue ocultada por reportes de la comunidad, o tiene más de 7 días de antigüedad | Comportamiento esperado (ver 6.7.3) |
 | Perdí mis ofertas y votos tras reinstalar | Usaba la aplicación como invitado, sin vincular Google | La cuenta anónima no se puede recuperar. Vincule su cuenta con Google para evitarlo en el futuro (sección 6.1) |

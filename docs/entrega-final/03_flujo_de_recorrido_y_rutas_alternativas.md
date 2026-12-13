@@ -1,4 +1,4 @@
-# Flujo de Recorrido y Rutas Alternativas — MarketApp
+# Flujo de Recorrido y Rutas Alternativas — MarketMaps
 
 **Versión:** 1.0.0
 **Alcance:** prototipo funcional para Android (Expo SDK 57 + Supabase)
@@ -19,7 +19,7 @@
 
 ## 1. Propósito y convenciones
 
-Este documento describe, paso a paso, los recorridos principales de MarketApp (**Happy Path**) y las **rutas alternativas** que el sistema ejecuta cuando ocurre una excepción. Cada ruta alternativa corresponde a una condición que el código maneja explícitamente, en la aplicación (`src/`) o en las funciones de base de datos (`supabase/migrations/`).
+Este documento describe, paso a paso, los recorridos principales de MarketMaps (**Happy Path**) y las **rutas alternativas** que el sistema ejecuta cuando ocurre una excepción. Cada ruta alternativa corresponde a una condición que el código maneja explícitamente, en la aplicación (`src/`) o en las funciones de base de datos (`supabase/migrations/`).
 
 **Convenciones:**
 
@@ -47,7 +47,7 @@ Este documento describe, paso a paso, los recorridos principales de MarketApp (*
 
 ### 2.1 Descripción
 
-MarketApp no tiene formulario de registro ni de inicio de sesión. La identidad se establece en dos etapas:
+MarketMaps no tiene formulario de registro ni de inicio de sesión. La identidad se establece en dos etapas:
 
 1. **Sesión anónima automática** (`ensureUserId` en `src/lib/auth.ts`): se crea la primera vez que una operación de escritura la necesita (publicar, votar, guardar intereses o vincular) y se guarda en el dispositivo.
 2. **Vinculación opcional con Google** (`linkGoogleAccount` en `src/features/auth/googleAuth.ts`): convierte la cuenta anónima en una cuenta recuperable y **conserva el mismo identificador de usuario**.
@@ -58,7 +58,7 @@ MarketApp no tiene formulario de registro ni de inicio de sesión. La identidad 
 
 | Paso | Actor | Acción | Resultado |
 |---|---|---|---|
-| HP-1 | Usuario | Abre MarketApp | El sistema carga la sesión guardada en `expo-sqlite/kv-store`, si existe |
+| HP-1 | Usuario | Abre MarketMaps | El sistema carga la sesión guardada en `expo-sqlite/kv-store`, si existe |
 | HP-2 | Sistema | Al primer intento de publicar, votar, guardar intereses o vincular, ejecuta `ensureUserId()` | Si no hay sesión, llama a `supabase.auth.signInAnonymously()` y guarda la sesión |
 | HP-3 | Usuario | Va a la pestaña **Perfil** | Ve la tarjeta «Invitado / Cuenta anónima» y el recuadro *«Estás usando la app como invitado»* |
 | HP-4 | Usuario | Presiona el botón de vinculación con Google | El botón muestra un indicador de carga |
@@ -77,7 +77,7 @@ MarketApp no tiene formulario de registro ni de inicio de sesión. La identidad 
 | RA-1.1 | Sin conexión al crear la sesión anónima (HP-2) | `signInAnonymously` falla; la operación que la necesitaba se cancela | *«No pudimos identificar tu dispositivo. Revisa tu conexión e inténtalo de nuevo.»* |
 | RA-1.2 | Supabase no configurado (faltan variables `EXPO_PUBLIC_*`) | `supabase === null`; la aplicación funciona en modo *mock* | Al vincular: *«La app todavía no está conectada al servidor.»* |
 | RA-1.3 | El usuario cierra el navegador o cancela (HP-6/HP-7) | `openAuthSessionAsync` devuelve un resultado distinto de `success`; la función retorna `'cancelled'` | Ninguno; el Perfil queda como estaba |
-| RA-1.4 | La cuenta de Google ya está vinculada a otro usuario | Código `identity_already_exists` | **No se pudo vincular** — *«Esa cuenta de Google ya está vinculada a otro usuario de MarketApp.»* |
+| RA-1.4 | La cuenta de Google ya está vinculada a otro usuario | Código `identity_already_exists` | **No se pudo vincular** — *«Esa cuenta de Google ya está vinculada a otro usuario de MarketMaps.»* |
 | RA-1.5 | El proveedor Google o la vinculación manual están deshabilitados en Supabase | Códigos `manual_linking_disabled`, `provider_disabled` o `validation_failed` | *«El inicio con Google todavía no está habilitado en el servidor.»* |
 | RA-1.6 | El *callback* llega sin `code` o falla el intercambio | `GoogleLinkError` genérico | *«No pudimos vincular tu cuenta de Google. Inténtalo de nuevo.»* |
 | RA-1.7 | Una operación de escritura se intenta sin sesión válida | Las RPC rechazan con `hint = 'not_authenticated'` | *«Debes iniciar sesión para publicar.»* / *«…para votar.»* / *«…para guardar tus preferencias.»* |
@@ -86,7 +86,7 @@ MarketApp no tiene formulario de registro ni de inicio de sesión. La identidad 
 
 ```mermaid
 flowchart TD
-    A(["🟢 Usuario abre MarketApp"]) --> B{"¿Hay sesión guardada?"}
+    A(["🟢 Usuario abre MarketMaps"]) --> B{"¿Hay sesión guardada?"}
     B -- Sí --> C["Usa la sesión existente"]
     B -- No --> D["Navega sin sesión<br/>(lecturas públicas)"]
     D --> E{"¿Acción que requiere usuario?<br/>publicar / votar / intereses / vincular"}
@@ -324,13 +324,13 @@ Los mensajes aparecen bajo el campo, con el borde en rojo, cuando el campo pierd
 
 | ID | Condición | Comportamiento | Mensaje |
 |---|---|---|---|
-| RA-3.8 | **Permiso de ubicación denegado** al tocar el ícono de ubicación | `useCurrentLocation` pasa al estado `error` | *«Necesitamos tu permiso de ubicación para ubicar el local.»* o *«Activa la ubicación para MarketApp en Ajustes.»* |
+| RA-3.8 | **Permiso de ubicación denegado** al tocar el ícono de ubicación | `useCurrentLocation` pasa al estado `error` | *«Necesitamos tu permiso de ubicación para ubicar el local.»* o *«Activa la ubicación para MarketMaps en Ajustes.»* |
 | RA-3.9 | GPS sin respuesta | Estado `error` | *«No pudimos obtener tu ubicación. Revisa que el GPS esté activado.»* |
 | RA-3.10 | Sin ubicación para buscar locales | `find_nearby_stores` no se ejecuta; se fuerza la creación de un local nuevo | *«Activa tu ubicación para ver los locales que ya existen cerca de ti.»* |
 | RA-3.11 | Falla la búsqueda de locales | Se fuerza la creación de un local nuevo | *«No pudimos buscar locales cercanos.»* + **Reintentar** |
 | RA-3.12 | No hay locales a menos de 200 m | Se fuerza la creación de un local nuevo | *«No encontramos locales registrados a menos de 200 m.»* |
 | RA-3.13 | Local nuevo sin coordenadas al publicar | Se bloquea el envío en el cliente | **Falta la ubicación** — *«Toca el ícono de ubicación junto al local para indicar dónde está la oferta.»* |
-| RA-3.14 | Ubicación a más de 40 km del centro del Gran Concepción | `hint = out_of_area` | *«Por ahora MarketApp solo funciona en el Gran Concepción.»* |
+| RA-3.14 | Ubicación a más de 40 km del centro del Gran Concepción | `hint = out_of_area` | *«Por ahora MarketMaps solo funciona en el Gran Concepción.»* |
 | RA-3.15 | El local elegido fue eliminado | `hint = store_not_found`; el cliente limpia la selección, busca de nuevo y refresca los locales | *«Ese local ya no existe. Elige otro o créalo de nuevo.»* |
 | RA-3.16 | Nombre del local con más de 80 caracteres o dirección con más de 160 | `hint = invalid_input` (en la UI, `maxLength` lo impide) | *«El nombre del local es demasiado largo.»* / *«La dirección es demasiado larga.»* |
 | RA-3.17 | Local nuevo con el mismo nombre que uno existente a menos de 150 m | **No es un error.** Se reutiliza el local existente y la oferta hereda su nombre y ubicación | Publicación exitosa, sin duplicar el marcador |
@@ -357,7 +357,7 @@ En todos los casos se muestra la alerta **«No se pudo publicar»** con el mensa
 |---|---|---|
 | RA-3.27 | **Sin conexión** al publicar (error sin `hint`) | *«No pudimos publicar la oferta. Revisa tu conexión.»* |
 | RA-3.28 | Falla la subida de la foto | *«No pudimos subir la foto. Inténtalo de nuevo o publícala sin foto.»* |
-| RA-3.29 | Permiso de cámara denegado | **Permiso de cámara** — *«Activa la cámara para MarketApp en Ajustes para fotografiar la etiqueta.»* + **Abrir Ajustes** |
+| RA-3.29 | Permiso de cámara denegado | **Permiso de cámara** — *«Activa la cámara para MarketMaps en Ajustes para fotografiar la etiqueta.»* + **Abrir Ajustes** |
 | RA-3.30 | Sin sesión anónima (sin conexión) | *«No pudimos identificar tu dispositivo. Revisa tu conexión e inténtalo de nuevo.»* |
 
 ### 4.5 Diagrama de flujo

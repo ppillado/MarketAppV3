@@ -1,6 +1,6 @@
-# Matriz de Casos de Prueba — MarketApp
+# Matriz de Casos de Prueba — MarketMaps
 
-> **Proyecto:** MarketApp, prototipo de aplicación móvil colaborativa para geolocalizar y comparar ofertas de supermercados y almacenes de barrio del Gran Concepción.
+> **Proyecto:** MarketMaps, prototipo de aplicación móvil colaborativa para geolocalizar y comparar ofertas de supermercados y almacenes de barrio del Gran Concepción.
 > **Equipo:** Pablo Pillado, Cristian Gallegos, Nicolás Andrades.
 > **Versión del documento:** 1.0, 12-12-2026.
 
@@ -18,7 +18,7 @@
 
 ## 1. Objetivo y alcance
 
-Este documento registra las pruebas que demuestran que MarketApp:
+Este documento registra las pruebas que demuestran que MarketMaps:
 
 - valida las **entradas incorrectas** tanto en la app como en el servidor;
 - rechaza las **operaciones no autorizadas**, como escribir directo en la base de datos, leer datos de otro usuario o votar la oferta propia;
@@ -45,7 +45,7 @@ Los casos se derivan del *Catálogo consolidado de excepciones* del documento [0
 
 ```bash
 SUPABASE_URL="https://<proyecto>.supabase.co"   # EXPO_PUBLIC_SUPABASE_URL
-ANON_KEY="<clave publicable>"                    # EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+ANON_KEY="<clave publicable>"                    # EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY (sb_publishable_…): va solo en el encabezado apikey
 ```
 
 > ⚠️ Nunca usar la clave `service_role` o `secret` para estas pruebas: esa clave se salta RLS y no prueba nada.
@@ -98,7 +98,7 @@ Se ejecutan contra la base de datos real en Supabase. La función `submit_offer`
 | CP-10 | Precio atípico | Publicar un producto con al menos 3 reportes en la zona a más de 3 veces su mediana (ej.: leche a $15.000) | «Ese precio se aleja mucho de lo que reportan tus vecinos…» (`price_outlier`) | RF-13 | ☐ Pendiente | |
 | CP-11 | Oferta duplicada | Publicar dos veces el mismo producto, precio y local en menos de 15 min | «Esta oferta ya fue publicada hace poco…» (`duplicate_offer`) | RF-13 | ☐ Pendiente | |
 | CP-12 | Límite de publicaciones | Publicar 6 ofertas en menos de 10 min | La 6.ª se rechaza: «Estás publicando muy rápido…» (`rate_limited`) | RF-13 | ☐ Pendiente | |
-| CP-13 | Fuera de cobertura | Crear un local nuevo con coordenadas de Santiago (-33.45, -70.66) | «Por ahora MarketApp solo funciona en el Gran Concepción.» (`out_of_area`) | RF-13 | ☐ Pendiente | |
+| CP-13 | Fuera de cobertura | Crear un local nuevo con coordenadas de Santiago (-33.45, -70.66) | «Por ahora MarketMaps solo funciona en el Gran Concepción.» (`out_of_area`) | RF-13 | ☐ Pendiente | |
 | CP-14 | Local inexistente | Llamar a `submit_offer` con un `p_store_id` UUID que no existe | «Ese local ya no existe…» (`store_not_found`) | RF-11 | ☐ Pendiente | |
 | CP-15 | Categoría inválida | Llamar a `submit_offer` con `p_category = "armas"` | «La categoría no es válida.» (`invalid_category`) | RF-10 | ☐ Pendiente | |
 | CP-16 | Reutilización de local | Crear un local con el mismo nombre que uno existente a menos de 150 m | No se duplica: la oferta queda en el local existente | RF-11 | ☐ Pendiente | |
@@ -126,17 +126,17 @@ Referencia: OWASP API Security Top 10, en particular la autorización a nivel de
 ```bash
 # CP-17: inserción directa (debe fallar con código 42501)
 curl -i -X POST "$SUPABASE_URL/rest/v1/offers" \
-  -H "apikey: $ANON_KEY" -H "Authorization: Bearer $ANON_KEY" \
+  -H "apikey: $ANON_KEY" \
   -H "Content-Type: application/json" \
   -d '{"product":"Hackeo","price":1,"store_name":"X","location":"POINT(-73.05 -36.82)"}'
 
 # CP-19: lectura de votos ajenos sin sesión (debe devolver [])
 curl -s "$SUPABASE_URL/rest/v1/offer_votes?select=*" \
-  -H "apikey: $ANON_KEY" -H "Authorization: Bearer $ANON_KEY"
+  -H "apikey: $ANON_KEY"
 
 # CP-22: publicar sin sesión de usuario (debe fallar: permission denied)
 curl -i -X POST "$SUPABASE_URL/rest/v1/rpc/submit_offer" \
-  -H "apikey: $ANON_KEY" -H "Authorization: Bearer $ANON_KEY" \
+  -H "apikey: $ANON_KEY" \
   -H "Content-Type: application/json" \
   -d '{"p_product":"Leche","p_price":1000,"p_photo_url":null,"p_category":"lacteos","p_store_id":null,"p_store_name":"Test","p_store_address":null,"p_lat":-36.82,"p_lng":-73.05}'
 

@@ -1,4 +1,4 @@
-# MarketApp — Guía rápida para la presentación
+# MarketMaps — Guía rápida para la presentación
 
 Rutas exactas y números de línea para mostrar el código en VS Code.
 Tip: **`Ctrl+G`** salta a un número de línea, y **`Ctrl+P`** abre un archivo por su nombre.

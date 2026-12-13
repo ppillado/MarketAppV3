@@ -1,4 +1,4 @@
-# Manual de instalación — MarketApp
+# Manual de instalación — MarketMaps
 
 Pasos para descargar el proyecto, abrirlo en VS Code, estudiarlo con Claude y (si quieres) ejecutar la app en tu celular.
 Está pensado para Windows. Tiempo aproximado: 20–30 minutos la primera vez.
@@ -15,7 +15,7 @@ Si prefieres no hacer los pasos a mano:
 4. Abre VS Code en tu carpeta **Documentos** (**File → Open Folder…**), abre el panel de Claude y pega este mensaje:
 
 ```text
-Quiero instalar y estudiar el proyecto MarketApp de mi compañero Pablo. Estoy en Windows.
+Quiero instalar y estudiar el proyecto MarketMaps de mi compañero Pablo. Estoy en Windows.
 Hazlo paso a paso, explicándome en español y en lenguaje simple qué haces en cada paso.
 
 1. REVISAR PROGRAMAS: comprueba si tengo instalados Git y Node.js (versión LTS).
@@ -176,7 +176,7 @@ Si Pablo te pasa las 2 claves de Supabase:
 2. Aparecerá un **código QR** en la terminal. Tu computador y tu celular deben estar en la **misma red Wi-Fi**.
 3. Para abrirla en tu celular hay dos opciones:
    - **Expo Go:** instala la app **Expo Go** desde Play Store / App Store. En la terminal presiona la tecla **`s`** hasta que diga *"Using Expo Go"*, y escanea el QR desde Expo Go (Android) o con la cámara (iPhone).
-   - **Build de desarrollo:** si Expo Go no funciona o la versión no coincide, pídele a Pablo el instalador (APK) de desarrollo de MarketApp, instálalo y escanea el QR desde esa app.
+   - **Build de desarrollo:** si Expo Go no funciona o la versión no coincide, pídele a Pablo el instalador (APK) de desarrollo de MarketMaps, instálalo y escanea el QR desde esa app.
 
 Algunas funciones, como **vincular la cuenta con Google**, pueden no funcionar en Expo Go. El resto (mapa, ofertas, reportar) sí.
 

@@ -1,4 +1,4 @@
-# MarketApp
+# MarketMaps
 
 **Prototipo de aplicación móvil colaborativa para geolocalizar y comparar ofertas de supermercados y almacenes de barrio.**
 
@@ -9,11 +9,11 @@ Proyecto de título del Área Informática, diciembre de 2026.
 
 ## El problema
 
-Los vecinos y consumidores del **Gran Concepción** no tienen una forma rápida de saber dónde está más barato un producto. Los precios de los supermercados cambian a diario, y los almacenes de barrio, que muchas veces son más convenientes, no publican sus precios en ninguna parte. Comparar significa recorrer locales o revisar varias aplicaciones, y se pierde tiempo y dinero.
+Los vecinos y consumidores del **Gran Concepción** no tienen una forma rápida de saber dónde está más barato un producto. Los precios de los supermercados cambian a diario, y los almacenes de barrio, que muchas veces son más convenientes, no publican sus precios en ninguna parte. Comparar significa recorrer locales o revisar varias aplicaciones: toma tiempo y se termina pagando de más.
 
 ## La solución
 
-MarketApp es una aplicación móvil donde **la comunidad reporta los precios reales** que ve en góndola. Cada oferta queda **geolocalizada en un mapa** y los demás vecinos la **validan con votos**:
+MarketMaps es una aplicación móvil donde **la comunidad reporta los precios reales** que ve en góndola. Cada oferta queda **geolocalizada en un mapa** y los demás vecinos la **validan con votos**:
 
 - 🗺️ **Mapa de locales** con precios cercanos, agrupados (*clustering*) y filtrables por categoría.
 - 🏷️ **Listado de ofertas** con búsqueda, orden por precio, distancia o fecha, y recomendaciones **«Para ti»** según tus intereses.
@@ -106,7 +106,7 @@ El detalle completo, con el diagrama entidad-relación, el diccionario de datos 
 ### Requisitos
 
 - [Node.js](https://nodejs.org/) LTS y Git.
-- Un celular Android con la **build de desarrollo** de MarketApp. La app usa módulos nativos (mapas), así que **Expo Go no basta**.
+- Un celular Android con la **build de desarrollo** de MarketMaps. La app usa módulos nativos (mapas), así que **Expo Go no basta**.
 - Acceso al proyecto de Supabase (URL y clave publicable).
 
 ### 1. Clonar e instalar

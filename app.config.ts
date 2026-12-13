@@ -20,7 +20,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
 
   return {
     ...config,
-    name: config.name ?? 'MarketAppV3',
+    name: config.name ?? 'MarketMaps',
     slug: config.slug ?? 'MarketAppV3',
     android: {
       ...config.android,

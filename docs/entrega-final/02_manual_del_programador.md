@@ -1,4 +1,4 @@
-# Manual del Programador — MarketApp
+# Manual del Programador — MarketMaps
 
 **Versión:** 1.0.0
 **Repositorio:** `MarketAppV3`
@@ -30,11 +30,11 @@
 
 ## 1. Propósito del documento
 
-Este manual describe la arquitectura técnica, el modelo de datos y los procedimientos de instalación, ejecución y distribución de MarketApp. Está dirigido a desarrolladores que deban mantener, extender o desplegar el sistema. Toda la información proviene del código fuente del repositorio (`src/`, `supabase/migrations/`, `app.json`, `eas.json` y `package.json`).
+Este manual describe la arquitectura técnica, el modelo de datos y los procedimientos de instalación, ejecución y distribución de MarketMaps. Está dirigido a desarrolladores que deban mantener, extender o desplegar el sistema. Toda la información proviene del código fuente del repositorio (`src/`, `supabase/migrations/`, `app.json`, `eas.json` y `package.json`).
 
 ## 2. Arquitectura general
 
-MarketApp sigue una arquitectura **cliente–servidor *serverless***. La aplicación móvil se comunica directamente con Supabase mediante su SDK, y **toda la lógica de escritura y validación reside en funciones PostgreSQL (RPC)** protegidas por *Row Level Security* (RLS). No existe un servidor de aplicación intermedio.
+MarketMaps sigue una arquitectura **cliente–servidor *serverless***. La aplicación móvil se comunica directamente con Supabase mediante su SDK, y **toda la lógica de escritura y validación reside en funciones PostgreSQL (RPC)** protegidas por *Row Level Security* (RLS). No existe un servidor de aplicación intermedio.
 
 ```mermaid
 flowchart LR
@@ -98,7 +98,7 @@ flowchart LR
 
 ### 3.2 Dependencias relevantes
 
-| Paquete | Propósito en MarketApp |
+| Paquete | Propósito en MarketMaps |
 |---|---|
 | `react-native-maps` (`1.27.2`) | Mapa con Google Maps en Android |
 | `supercluster` (`^9.1.0`) | Agrupación (*clustering*) de marcadores de locales |
@@ -513,7 +513,7 @@ Es la fuente única de la regla en el servidor. El cliente la replica en `offerT
 ```mermaid
 sequenceDiagram
     participant U as Usuario
-    participant App as MarketApp
+    participant App as MarketMaps
     participant SB as Supabase Auth
     participant G as Google
 
@@ -549,7 +549,8 @@ Plantilla en `.env.example`. Copie el archivo a `.env.local` (excluido de git me
 
 | Clave | Valor / Propósito |
 |---|---|
-| `expo.name` / `slug` | `MarketAppV3` |
+| `expo.name` | `MarketMaps` (nombre visible bajo el ícono) |
+| `expo.slug` | `MarketAppV3` (identificador del proyecto en Expo/EAS; no cambiar) |
 | `expo.scheme` | `marketappv3` (*deep links*, callback OAuth) |
 | `expo.android.package` | `com.ppillado19.MarketAppV3` |
 | `expo.android.config.googleMaps.apiKey` | **Clave de la API de Google Maps SDK for Android** (valor omitido en este documento) |

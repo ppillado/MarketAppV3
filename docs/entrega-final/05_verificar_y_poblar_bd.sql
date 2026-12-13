@@ -1,5 +1,5 @@
 -- =====================================================================================
--- MarketApp — Verificación y poblamiento de la base de datos (Supabase / PostgreSQL)
+-- MarketMaps — Verificación y poblamiento de la base de datos (Supabase / PostgreSQL)
 -- =====================================================================================
 --
 -- Cómo ejecutar:

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "MarketAppV3",
+    "name": "MarketMaps",
     "slug": "MarketAppV3",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,11 +8,11 @@
     "scheme": "marketappv3",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/images/icon.png"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#263951",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -33,23 +33,23 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#FFFFFF",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 200
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "MarketApp usa tu ubicación para mostrarte precios en almacenes cercanos."
+          "locationWhenInUsePermission": "MarketMaps usa tu ubicación para mostrarte precios en almacenes cercanos."
         }
       ],
       "expo-sqlite",
       [
         "expo-image-picker",
         {
-          "photosPermission": "MarketApp usa tus fotos para adjuntar la etiqueta de precio a tu reporte.",
-          "cameraPermission": "MarketApp usa la cámara para fotografiar la etiqueta de precio de tu reporte.",
+          "photosPermission": "MarketMaps usa tus fotos para adjuntar la etiqueta de precio a tu reporte.",
+          "cameraPermission": "MarketMaps usa la cámara para fotografiar la etiqueta de precio de tu reporte.",
           "microphonePermission": false
         }
       ]
